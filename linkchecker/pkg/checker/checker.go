@@ -60,11 +60,11 @@ func Worker(id int, ctx context.Context, urlIdxCh <-chan int, urls *[]string, re
 			continue
 		}
 
-		// Close the response body
-		defer resp.Body.Close()
-
 		// Update the result with the HTTP status and duration
 		(*results)[urlIdx] = Result{URL: url, Status: resp.StatusCode, Duration: duration}
+
+		// Close the response body
+		resp.Body.Close()
 	}
 }
 
